@@ -40,8 +40,8 @@ export class HeaderConstantsInterceptor implements NestInterceptor {
 		if (req.method === 'GET' && req.url === '/health') {
 			return next.handle();
 		}
-		const headers = ['student_id', 'token', 'user_id', 'platform', 'version'];
-
+		// const headers = ['student_id', 'token', 'user_id', 'platform', 'version'];
+		const headers = ['student_id', 'token', 'user_id', 'version'];
 		console.log('sdfsdfsdfs');
 		headers.forEach((h) => {
 			const key = h.toUpperCase();

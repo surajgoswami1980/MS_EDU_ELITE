@@ -7,7 +7,7 @@ import { DecryptMiddleware } from './common/middlewares/decrypt.middleware';
 import { AppController } from './app.controller';
 import { CoreModule } from './core/core.module';
 import { CommonModule } from './core/common.module';
-import { VersionGuard } from './common/guards/version.guard';
+// import { VersionGuard } from './common/guards/version.guard';
 
 // import { Notification } from './modules/home/schemas/notification.schema';
 
@@ -23,7 +23,7 @@ import { VersionGuard } from './common/guards/version.guard';
 		// Notification
 	],
 	controllers: [AppController],
-	providers: [VersionGuard],
+	// providers: [VersionGuard],
 })
 export class AppModule implements NestModule {
 	configure(consumer: MiddlewareConsumer) {

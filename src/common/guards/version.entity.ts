@@ -8,17 +8,17 @@ export class VersionControl {
 	@Column()
 	student_id: number;
 
-	@Column()
-	platform: number;
+	// @Column()
+	// platform: number;
 
-	@Column()
-	current_version: string;
+	// @Column()
+	// current_version: string;
 
-	@Column()
-	min_version: string;
+	// @Column()
+	// min_version: string;
 
-	@Column()
-	force_update: number;
+	// @Column()
+	// force_update: number;
 
 	@Column()
 	status: number;
