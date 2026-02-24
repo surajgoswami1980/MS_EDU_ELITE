@@ -33,9 +33,9 @@ export class VersionGuard implements CanActivate {
 
 		/* 1️⃣  Grab headers */
 		/* 0️⃣  Skip website (platform = 3) */
-		const platformNum = Number(req.headers['platform'] ?? 0);
+		// const platformNum = Number(req.headers['platform'] ?? 0);
 		const student_id = Number(req.headers['student_id']);
-		const platform = platformNum as 1 | 2;
+		// const platform = platformNum as 1 | 2;
 		const version = req.headers['version'] as string;
 		// console.log('VersionGuard:', Number(version));
 
@@ -44,7 +44,7 @@ export class VersionGuard implements CanActivate {
 		/* 1½️⃣  Validate presence & format */
 		const errors: string[] = [];
 		if (!Number.isInteger(student_id) || student_id <= 0) errors.push('student_id must be a positive integer');
-		if (![1, 2, 3].includes(platform)) errors.push('platform must be 1, 2 or 3');
+		// if (![1, 2, 3].includes(platform)) errors.push('platform must be 1, 2 or 3');
 		if (Number(version) <= 0) {
 			errors.push('version must be a greater than 0');
 		}
@@ -53,12 +53,13 @@ export class VersionGuard implements CanActivate {
 			return false;
 		}
 
-		if (platformNum === 3) return true;
+		// if (platformNum === 3) return true;
 
 		/* 3️⃣  Fetch rule */
 		let rule: any = await this.redis.get(`version_control_${student_id}`);
 		if (!rule) {
-			rule = await this.repo.findOne({ where: { student_id, platform } });
+			// rule = await this.repo.findOne({ where: { student_id, platform } });
+			rule = await this.repo.findOne({ where: { student_id } });
 			this.redis.set(`version_control_${student_id}`, rule, 'EX', 60);
 		}
 		// console.log('Version rule:', rule);
@@ -70,30 +71,30 @@ export class VersionGuard implements CanActivate {
 		const cmp = (a?: string, b?: string) => (a ?? '').localeCompare(b ?? '', undefined, { numeric: true });
 
 		/* single, gentle if-else chain */
-		if (rule.current_version && cmp(version, rule.current_version) > 0) {
-			sendResponse(
-				res,
-				{ error: 'Requested version exceeds current release', currentVersion: rule.current_version },
-				'Version not yet available',
-				HttpStatus.BAD_REQUEST,
-			);
-			return false;
-		} else if (rule.force_update === 1 && cmp(version, rule.min_version!) < 0) {
-			sendResponse(
-				res,
-				{ needsUpdate: true, needsForceUpdate: true, min_version: rule.min_version },
-				'Force update required',
-			);
-			return false;
-		} else if (cmp(version, rule.min_version!) < 0) {
-			sendResponse(
-				res,
-				{ needsUpdate: true, needsForceUpdate: false, min_version: rule.min_version },
-				'Version no longer supported',
-				HttpStatus.CONFLICT,
-			);
-			return false;
-		}
+		// if (rule.current_version && cmp(version, rule.current_version) > 0) {
+		// 	sendResponse(
+		// 		res,
+		// 		{ error: 'Requested version exceeds current release', currentVersion: rule.current_version },
+		// 		'Version not yet available',
+		// 		HttpStatus.BAD_REQUEST,
+		// 	);
+		// 	return false;
+		// } else if (rule.force_update === 1 && cmp(version, rule.min_version!) < 0) {
+		// 	sendResponse(
+		// 		res,
+		// 		{ needsUpdate: true, needsForceUpdate: true, min_version: rule.min_version },
+		// 		'Force update required',
+		// 	);
+		// 	return false;
+		// } else if (cmp(version, rule.min_version!) < 0) {
+		// 	sendResponse(
+		// 		res,
+		// 		{ needsUpdate: true, needsForceUpdate: false, min_version: rule.min_version },
+		// 		'Version no longer supported',
+		// 		HttpStatus.CONFLICT,
+		// 	);
+		// 	return false;
+		// }
 
 		return true;
 	}

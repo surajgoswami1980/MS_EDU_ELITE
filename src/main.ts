@@ -65,12 +65,12 @@ async function bootstrap() {
 			{ type: 'apiKey', name: 'student_id', in: 'header', description: 'App ID for multi-tenant access' },
 			'student_id',
 		)
-		.addApiKey({ type: 'apiKey', name: 'platform', in: 'header', description: 'User Platform' }, 'platform')
+		// .addApiKey({ type: 'apiKey', name: 'platform', in: 'header', description: 'User Platform' }, 'platform')
 		.addApiKey({ type: 'apiKey', name: 'user_id', in: 'header', description: 'User ID' }, 'user_id')
 		.addApiKey({ type: 'apiKey', name: 'version', in: 'header', description: 'App Version' }, 'version')
 		.addApiKey({ type: 'apiKey', name: 'token', in: 'header', description: 'App Token' }, 'token')
 		.addSecurityRequirements('student_id')
-		.addSecurityRequirements('platform')
+		// .addSecurityRequirements('platform')
 		.addSecurityRequirements('user_id')
 		.addSecurityRequirements('version')
 		.addSecurityRequirements('token')

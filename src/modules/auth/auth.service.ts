@@ -212,7 +212,8 @@ export class AuthService {
 		// return false?;
 		let changes = await this.ChangeDetectorModel.findOne({ where: { student_id: STUDENT_ID } });
 		let versions = await this.versionControlModel.findOne({
-			where: { student_id: Number(STUDENT_ID), status: 1, platform: 1 },
+			// where: { student_id: Number(STUDENT_ID), status: 1, platform: 1 },
+			where: { student_id: Number(STUDENT_ID), status: 1 },
 		});
 		// console.log('changes',versions);
 		const merged = { ...changes, ...versions };
