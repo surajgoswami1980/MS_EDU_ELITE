@@ -17,21 +17,21 @@ import { Cities } from './entities/cities.entity';
 import { States } from './entities/states.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([
-      UserORM,
-      RefreshToken,
-      ChangeDetector,
-      AppSettings,
-      FeatureFlag,
-      MenuItem,
-      ApplicationDetails,
-      VersionControl,
-      Cities,
-      States
-    ]),
-  ],
-  providers: [AuthService, UserService, JwtStrategy, RefreshStrategy],
-  controllers: [AuthController],
+	imports: [
+		TypeOrmModule.forFeature([
+			UserORM,
+			RefreshToken,
+			// ChangeDetector,
+			// AppSettings,
+			// FeatureFlag,
+			MenuItem,
+			ApplicationDetails,
+			// VersionControl,
+			Cities,
+			States,
+		]),
+	],
+	providers: [AuthService, UserService, JwtStrategy, RefreshStrategy],
+	controllers: [AuthController],
 })
 export class AuthModule {}

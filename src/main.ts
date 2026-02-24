@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { VersionGuard } from './common/guards/version.guard';
+// import { VersionGuard } from './common/guards/version.guard';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { VersionControl } from './common/guards/version.entity';
+// import { VersionControl } from './common/guards/version.entity';
 import { CryptoInterceptor, HeaderConstantsInterceptor } from './common/interceptors/crypto.interceptor';
 import { DecryptMiddleware } from './common/middlewares/decrypt.middleware';
 import { AllExceptionsFilter } from './common/filters/all-exception.filter';
@@ -30,7 +30,7 @@ async function bootstrap() {
 
 	// Global guards
 	// app.useGlobalGuards(new VersionGuard(app.get(getRepositoryToken(VersionControl))));
-	app.useGlobalGuards(app.get(VersionGuard));
+	// app.useGlobalGuards(app.get(VersionGuard));
 
 	// Global interceptors
 	app.useGlobalInterceptors(new CryptoInterceptor(), new HeaderConstantsInterceptor());
@@ -67,12 +67,12 @@ async function bootstrap() {
 		)
 		// .addApiKey({ type: 'apiKey', name: 'platform', in: 'header', description: 'User Platform' }, 'platform')
 		.addApiKey({ type: 'apiKey', name: 'user_id', in: 'header', description: 'User ID' }, 'user_id')
-		.addApiKey({ type: 'apiKey', name: 'version', in: 'header', description: 'App Version' }, 'version')
+		// .addApiKey({ type: 'apiKey', name: 'version', in: 'header', description: 'App Version' }, 'version')
 		.addApiKey({ type: 'apiKey', name: 'token', in: 'header', description: 'App Token' }, 'token')
 		.addSecurityRequirements('student_id')
 		// .addSecurityRequirements('platform')
 		.addSecurityRequirements('user_id')
-		.addSecurityRequirements('version')
+		// .addSecurityRequirements('version')
 		.addSecurityRequirements('token')
 		.build();
 

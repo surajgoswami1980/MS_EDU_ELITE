@@ -34,9 +34,9 @@ export class VersionGuard implements CanActivate {
 		/* 1️⃣  Grab headers */
 		/* 0️⃣  Skip website (platform = 3) */
 		// const platformNum = Number(req.headers['platform'] ?? 0);
-		const student_id = Number(req.headers['student_id']);
+		const student_id = Number(req.headers['student_id']) || Number(req.headers['student_id'] ?? 5);
 		// const platform = platformNum as 1 | 2;
-		const version = req.headers['version'] as string;
+		// const version = req.headers['version'] as string;
 		// console.log('VersionGuard:', Number(version));
 
 		/* 2️⃣  Missing / invalid → allow */
@@ -45,9 +45,9 @@ export class VersionGuard implements CanActivate {
 		const errors: string[] = [];
 		if (!Number.isInteger(student_id) || student_id <= 0) errors.push('student_id must be a positive integer');
 		// if (![1, 2, 3].includes(platform)) errors.push('platform must be 1, 2 or 3');
-		if (Number(version) <= 0) {
-			errors.push('version must be a greater than 0');
-		}
+		// if (Number(version) <= 0) {
+		// 	errors.push('version must be a greater than 0');
+		// }
 		if (errors.length) {
 			sendResponse(res, { errors }, 'Missing or invalid custom headers', HttpStatus.BAD_REQUEST);
 			return false;

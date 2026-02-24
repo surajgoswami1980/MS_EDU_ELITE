@@ -6,17 +6,17 @@ import { Repository } from 'typeorm';
 import { randomInt } from 'crypto';
 import { UserORM } from './entities/user.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
-import { ChangeDetector } from './entities/change-detector.entity';
+// import { ChangeDetector } from './entities/change-detector.entity';
 import { Inject } from '@nestjs/common';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from 'src/common/providers/redis.provider';
 import { classify } from 'src/common/helpers/identifier.helper';
 import * as bcrypt from 'bcryptjs';
-import { AppSettings } from './entities/app_settings.entity';
-import { FeatureFlag } from './entities/feature_flags.entity';
-import { MenuItem } from './entities/menu_items.entity';
+// import { AppSettings } from './entities/app_settings.entity';
+// import { FeatureFlag } from './entities/feature_flags.entity';
+// import { MenuItem } from './entities/menu_items.entity';
 import { ApplicationDetails } from './entities/application_details.entity';
-import { VersionControl } from '../../common/guards/version.entity';
+// import { VersionControl } from '../../common/guards/version.entity';
 import { Cities } from './entities/cities.entity';
 import { States } from './entities/states.entity';
 
@@ -31,18 +31,18 @@ export class AuthService {
 		private readonly config: ConfigService,
 		@InjectRepository(UserORM)
 		private readonly userModel: Repository<UserORM>,
-		@InjectRepository(ChangeDetector)
-		private readonly ChangeDetectorModel: Repository<ChangeDetector>,
-		@InjectRepository(VersionControl)
-		private readonly versionControlModel: Repository<VersionControl>,
-		@InjectRepository(AppSettings)
-		private readonly appSettingsRepo: Repository<AppSettings>,
+		// @InjectRepository(ChangeDetector)
+		// private readonly ChangeDetectorModel: Repository<ChangeDetector>,
+		// @InjectRepository(VersionControl)
+		// private readonly versionControlModel: Repository<VersionControl>,
+		// @InjectRepository(AppSettings)
+		// private readonly appSettingsRepo: Repository<AppSettings>,
 
-		@InjectRepository(FeatureFlag)
-		private readonly featureFlagRepo: Repository<FeatureFlag>,
+		// @InjectRepository(FeatureFlag)
+		// private readonly featureFlagRepo: Repository<FeatureFlag>,
 
-		@InjectRepository(MenuItem)
-		private readonly menuItemRepo: Repository<MenuItem>,
+		// @InjectRepository(MenuItem)
+		// private readonly menuItemRepo: Repository<MenuItem>,
 		@InjectRepository(ApplicationDetails)
 		private readonly applicationDetailsModel: Repository<ApplicationDetails>,
 		@InjectRepository(Cities)
@@ -206,97 +206,97 @@ export class AuthService {
 
 	/** --------------------- changeDetector ------------------------- */
 
-	async changeDetector() {
-		// console.log('changes');
-		// return {data:[],resKey:'AUTH.CACHING_FOUND'};
-		// return false?;
-		let changes = await this.ChangeDetectorModel.findOne({ where: { student_id: STUDENT_ID } });
-		let versions = await this.versionControlModel.findOne({
-			// where: { student_id: Number(STUDENT_ID), status: 1, platform: 1 },
-			where: { student_id: Number(STUDENT_ID), status: 1 },
-		});
-		// console.log('changes',versions);
-		const merged = { ...changes, ...versions };
-		if (merged) {
-			return { data: merged, resKey: 'AUTH.CACHING_FOUND' };
-		} else {
-			return { data: [], resKey: 'AUTH.CACHING_NOT_FOUND' };
-		}
-	}
+	// async changeDetector() {
+	// 	// console.log('changes');
+	// 	// return {data:[],resKey:'AUTH.CACHING_FOUND'};
+	// 	// return false?;
+	// 	let changes = await this.ChangeDetectorModel.findOne({ where: { student_id: STUDENT_ID } });
+	// 	let versions = await this.versionControlModel.findOne({
+	// 		// where: { student_id: Number(STUDENT_ID), status: 1, platform: 1 },
+	// 		where: { student_id: Number(STUDENT_ID), status: 1 },
+	// 	});
+	// 	// console.log('changes',versions);
+	// 	const merged = { ...changes, ...versions };
+	// 	if (merged) {
+	// 		return { data: merged, resKey: 'AUTH.CACHING_FOUND' };
+	// 	} else {
+	// 		return { data: [], resKey: 'AUTH.CACHING_NOT_FOUND' };
+	// 	}
+	// }
 
 	/** --------------------- changeDetector ------------------------- */
-	async appSetting() {
-		console.log('Fetching app settings for student_id:', STUDENT_ID);
+	// async appSetting() {
+	// 	console.log('Fetching app settings for student_id:', STUDENT_ID);
 
-		// 1️⃣ Get App Settings
-		const appSettings = await this.appSettingsRepo.findOne({
-			where: { student_id: STUDENT_ID, status: 1 },
-		});
+	// 	// 1️⃣ Get App Settings
+	// 	const appSettings = await this.appSettingsRepo.findOne({
+	// 		where: { student_id: STUDENT_ID, status: 1 },
+	// 	});
 
-		if (!appSettings) {
-			return { data: null, resKey: 'AUTH.APP_SETTING_NOT_FOUND' };
-		}
+	// 	if (!appSettings) {
+	// 		return { data: null, resKey: 'AUTH.APP_SETTING_NOT_FOUND' };
+	// 	}
 
-		// 3️⃣ Get Menu Items (bottom + sidebar)
-		const menuItems = await this.menuItemRepo.find({
-			where: { student_id: STUDENT_ID, status: 1 },
-			order: { position: 'ASC' },
-		});
+	// 	// 3️⃣ Get Menu Items (bottom + sidebar)
+	// 	const menuItems = await this.menuItemRepo.find({
+	// 		where: { student_id: STUDENT_ID, status: 1 },
+	// 		order: { position: 'ASC' },
+	// 	});
 
-		// Split menus by type
-		const bottomMenu = menuItems.filter((m) => m.type === 'bottom');
-		const sidebarMenu = menuItems.filter((m) => m.type === 'sidebar');
+	// 	// Split menus by type
+	// 	const bottomMenu = menuItems.filter((m) => m.type === 'bottom');
+	// 	const sidebarMenu = menuItems.filter((m) => m.type === 'sidebar');
 
-		const featureFlags = await this.featureFlagRepo
-			.createQueryBuilder('ff')
-			.leftJoin(
-				'feature_flag_relations',
-				'ffr',
-				'ff.id = ffr.feature_id AND ffr.student_id = :studentId',
-				{ studentId: STUDENT_ID }, // apply student_id condition in JOIN to preserve LEFT JOIN
-			)
-			.select([
-				'ff.id AS id',
-				'ff.key_name AS key_name',
-				'ff.description AS description',
-				`CASE WHEN ff.status = 0 THEN 0 WHEN ffr.id IS NOT NULL AND ffr.is_enable = 1 THEN 1 ELSE 0 END AS is_enable`,
-			])
-			// .where('ff.status = :status', { status: 1 })
-			.getRawMany();
+	// 	const featureFlags = await this.featureFlagRepo
+	// 		.createQueryBuilder('ff')
+	// 		.leftJoin(
+	// 			'feature_flag_relations',
+	// 			'ffr',
+	// 			'ff.id = ffr.feature_id AND ffr.student_id = :studentId',
+	// 			{ studentId: STUDENT_ID }, // apply student_id condition in JOIN to preserve LEFT JOIN
+	// 		)
+	// 		.select([
+	// 			'ff.id AS id',
+	// 			'ff.key_name AS key_name',
+	// 			'ff.description AS description',
+	// 			`CASE WHEN ff.status = 0 THEN 0 WHEN ffr.id IS NOT NULL AND ffr.is_enable = 1 THEN 1 ELSE 0 END AS is_enable`,
+	// 		])
+	// 		// .where('ff.status = :status', { status: 1 })
+	// 		.getRawMany();
 
-		// 4️⃣ Prepare response
-		const data = {
-			appSettings: {
-				app_name: appSettings.app_name,
-				logo_url: appSettings.logo_url,
-				color_primary: appSettings.primary_color,
-				color_toolbar: appSettings.secondary_color,
-				color_statusbar: appSettings.secondary_color,
-				splash_enabled: appSettings.splash_enabled,
-				splash_type: appSettings.splash_type,
-				splash_image_url: appSettings.splash_image_url,
-				splash_duration: appSettings.splash_duration,
-				version: appSettings.version,
-			},
-			featureFlags: Object.fromEntries(featureFlags.map((item) => [item.key_name, item.is_enable])),
-			menus: {
-				bottom: bottomMenu.map((m) => ({
-					label: m.label,
-					thumbnail: m.icon,
-					route: m.route,
-					position: m.position,
-				})),
-				sidebar: sidebarMenu.map((m) => ({
-					label: m.label,
-					thumbnail: m.icon,
-					route: m.route,
-					position: m.position,
-				})),
-			},
-		};
+	// 	// 4️⃣ Prepare response
+	// 	const data = {
+	// 		appSettings: {
+	// 			app_name: appSettings.app_name,
+	// 			logo_url: appSettings.logo_url,
+	// 			color_primary: appSettings.primary_color,
+	// 			color_toolbar: appSettings.secondary_color,
+	// 			color_statusbar: appSettings.secondary_color,
+	// 			splash_enabled: appSettings.splash_enabled,
+	// 			splash_type: appSettings.splash_type,
+	// 			splash_image_url: appSettings.splash_image_url,
+	// 			splash_duration: appSettings.splash_duration,
+	// 			version: appSettings.version,
+	// 		},
+	// 		featureFlags: Object.fromEntries(featureFlags.map((item) => [item.key_name, item.is_enable])),
+	// 		menus: {
+	// 			bottom: bottomMenu.map((m) => ({
+	// 				label: m.label,
+	// 				thumbnail: m.icon,
+	// 				route: m.route,
+	// 				position: m.position,
+	// 			})),
+	// 			sidebar: sidebarMenu.map((m) => ({
+	// 				label: m.label,
+	// 				thumbnail: m.icon,
+	// 				route: m.route,
+	// 				position: m.position,
+	// 			})),
+	// 		},
+	// 	};
 
-		return { data, resKey: 'AUTH.APP_SETTING_FOUND' };
-	}
+	// 	return { data, resKey: 'AUTH.APP_SETTING_FOUND' };
+	// }
 
 	/** ------------------ REFRESH TOKEN ------------------ */
 	async refresh(userId: number) {
