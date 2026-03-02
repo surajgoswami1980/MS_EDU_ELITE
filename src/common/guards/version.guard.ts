@@ -63,10 +63,10 @@ export class VersionGuard implements CanActivate {
 			this.redis.set(`version_control_${student_id}`, rule, 'EX', 60);
 		}
 		// console.log('Version rule:', rule);
-		if (!rule) {
-			sendResponse(res, null, 'Version control rule not found', HttpStatus.NOT_FOUND);
-			return false;
-		}
+		// if (!rule) {
+		// 	sendResponse(res, null, 'Version control rule not found', HttpStatus.NOT_FOUND);
+		// 	return false;
+		// }
 		/* 4️⃣  SemVer compare helper */
 		const cmp = (a?: string, b?: string) => (a ?? '').localeCompare(b ?? '', undefined, { numeric: true });
 
