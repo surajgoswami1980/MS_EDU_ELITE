@@ -17,7 +17,7 @@ import { CommonModule } from './core/common.module';
 		TypeOrmModule.forRootAsync({
 			useFactory: () => databaseConfig(),
 		}),
-		CoreModule, // Shared global providers (JWT, Passport, Redis)
+		CoreModule, // Shared global providers (JWT, Passport, Redis, etc)
 		CommonModule,
 		AuthModule,
 		// Notification

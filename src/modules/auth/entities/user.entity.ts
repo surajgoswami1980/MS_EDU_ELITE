@@ -1,10 +1,15 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
+import { Role } from 'src/modules/roles/entity/roles.entity';
+import { RefreshToken } from './refresh-token.entity';
 
 @Entity('users')
-export class UserORM {
+export class User {
 	@PrimaryGeneratedColumn()
 	id: any;
+
+	@Column()
+	school_id: number;
 
 	@ApiProperty({ example: 'john.doe@example.com', description: 'User email address' })
 	@Column()
@@ -15,7 +20,7 @@ export class UserORM {
 	email: string;
 
 	@ApiProperty({ example: '1234567890', description: 'User mobile number' })
-	@Column({ unique: true })
+	@Column()
 	mobile: string;
 
 	@Column()
@@ -25,20 +30,23 @@ export class UserORM {
 	c_code: string;
 
 	@Column()
-	device_token: string;
-
-	@Column()
 	created_by: number;
 
 	@Column()
 	user_type: number;
+
+	@ManyToOne(() => Role)
+	@JoinColumn({ name: 'role_id' })
+	role: Role;
+
+	@Column({ default: true })
+	is_active: boolean;
+	@OneToMany(() => RefreshToken, (token) => token.user)
+	refreshTokens: RefreshToken[];
 
 	@Column({ type: 'bigint', nullable: true })
 	created_at: number;
 
 	@Column({ type: 'bigint', nullable: true })
 	updated_at: number;
-
-	@Column()
-	student_id: string;
 }
